@@ -5,7 +5,13 @@ using OpenTK.Mathematics;
 
 namespace Jura.UI
 {
-    public class Application(NativeWindowSettings settings) : GameWindow(GameWindowSettings.Default, settings)
+    public class Application(string title, int width, int height) 
+        : GameWindow(GameWindowSettings.Default, new NativeWindowSettings()
+        {
+            ClientSize = (width, height),
+            Title = title,
+            Vsync = VSyncMode.On
+        })
     {
         protected override void OnLoad()
         {

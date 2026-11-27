@@ -1,3 +1,6 @@
 <Solution>
+  <Folder Name="/Jura.UI.Tests/">
+    <Project Path="TestUI/TestUI.csproj" />
+  </Folder>
   <Project Path="Jura.UI/Jura.UI.csproj" />
 </Solution>

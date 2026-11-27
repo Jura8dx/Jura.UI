@@ -1,6 +1,6 @@
 <Solution>
-  <Folder Name="/Jura.UI.Tests/">
-    <Project Path="TestUI/TestUI.csproj" />
+  <Folder Name="/Samples/">
+    <Project Path="SampleUI/SampleUI.csproj" Id="91787bc7-9287-4814-8c60-6d93eb4116c3" />
   </Folder>
   <Project Path="Jura.UI/Jura.UI.csproj" />
 </Solution>

@@ -6,7 +6,7 @@ namespace SampleUI
     {
         static void Main(string[] args)
         {
-            Application application = new Application("Jura.UI Sample", 1200, 800);
+            Application application = new SampleApplication();
             application.Run();
         }
     }

@@ -5,7 +5,7 @@ using OpenTK.Mathematics;
 
 namespace Jura.UI
 {
-    public class Application(string title, int width, int height) 
+    public abstract class Application(string title, int width, int height) 
         : GameWindow(GameWindowSettings.Default, new NativeWindowSettings()
         {
             ClientSize = (width, height),

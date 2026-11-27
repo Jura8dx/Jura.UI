@@ -1,7 +1,30 @@
-﻿namespace Jura.UI
-{
-    public class Application
-    {
+﻿using OpenTK.Graphics.OpenGL4;
+using OpenTK.Windowing.Desktop;
+using OpenTK.Windowing.Common;
+using OpenTK.Mathematics;
 
+namespace Jura.UI
+{
+    public class Application(NativeWindowSettings settings) : GameWindow(GameWindowSettings.Default, settings)
+    {
+        protected override void OnLoad()
+        {
+            base.OnLoad();
+            GL.Viewport(0, 0, FramebufferSize.X, FramebufferSize.Y);
+            GL.ClearColor(Color4.Black);
+        }
+
+        protected override void OnRenderFrame(FrameEventArgs args)
+        {
+            base.OnRenderFrame(args);
+            GL.Clear(ClearBufferMask.ColorBufferBit | ClearBufferMask.DepthBufferBit);
+            SwapBuffers();
+        }
+
+        protected override void OnFramebufferResize(FramebufferResizeEventArgs e)
+        {
+            base.OnFramebufferResize(e);
+            GL.Viewport(0, 0, e.Width, e.Height);
+        }
     }
 }

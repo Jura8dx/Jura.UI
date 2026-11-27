@@ -1,12 +1,12 @@
 ﻿using Jura.UI;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace SampleUI
 {
-    internal class SampleApplication() : Application("Jura.UI Sample", 1200, 800)
+    internal class SampleApplication : Application
     {
-
+        public SampleApplication() : base("Jura.UI Sample", 1200, 800)
+        {
+            
+        }
     }
 }

@@ -1,5 +1,5 @@
 ﻿using Jura.UI;
-using Jura.UI.Layout;
+using Jura.UI.Graphics;
 using Jura.UI.Mathematics;
 
 namespace SampleUI
@@ -10,25 +10,29 @@ namespace SampleUI
 
         protected override void BuildNodeTree()
         {
-            Node poop = new Node()
+            root.Padding = (20f, 20f, 20f, 20f);
+            root.FlexDirection = FlexDirection.Row;
+
+            Node leftPane = new Node()
             {
-                X = 0f,
-                Y = 0f,
-                DrawWidth = 100f,
-                DrawHeight = 100f,
-                backgroundColor = Color.white
+                Padding = (20f, 20f, 20f, 20f),
+                FlexDirection = FlexDirection.Column
             };
 
-            poop.Add(new Node()
-            {
-                X = 10f,
-                Y = 10f,
-                DrawWidth = 80f,
-                DrawHeight = 80f,
-                backgroundColor = Color.red
-            });
+            leftPane.Add(new Node());
+            leftPane.Add(new Node());
 
-            root.Add(poop);
+            Node rightPane = new Node()
+            {
+                Padding = (20f, 20f, 20f, 20f),
+                FlexDirection = FlexDirection.Column
+            };
+
+            rightPane.Add(new Node());
+            rightPane.Add(new Node());
+
+            root.Add(leftPane);
+            root.Add(rightPane);
         }
     }
 }

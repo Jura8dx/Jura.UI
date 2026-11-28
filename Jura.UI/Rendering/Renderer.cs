@@ -5,12 +5,11 @@ using OpenTK.Graphics.OpenGL4;
 using OpenTK.Mathematics;
 using Jura.UI.Graphics;
 using Jura.UI.Mathematics;
-using Jura.UI.Layout;
 using Jura.UI.Resources;
 
 namespace Jura.UI.Rendering
 {
-    public static class Renderer
+    public static partial class Renderer
     {
         private static int nextOffset = 0;
 
@@ -18,7 +17,7 @@ namespace Jura.UI.Rendering
 
         public static void RenderFrame(Node tree, float viewportX, float viewportY)
         {
-            // Calculate layout
+            Layout.Calculate(tree);
 
             int min = int.MaxValue;
             int max = int.MinValue;
@@ -66,7 +65,6 @@ namespace Jura.UI.Rendering
 
             if (node.dirty)
             {
-                Console.WriteLine("BUILD GEOMETRY");
                 Span<Vertex> slice = Allocator.vertices.AsSpan(node.vertexOffset, 4);
                 node.BuildGeometry(slice);
 

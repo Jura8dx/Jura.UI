@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
-using Jura.UI.Graphics;
 using Jura.UI.Mathematics;
+using OpenTK.Graphics.OpenGL;
 
-namespace Jura.UI.Layout
+namespace Jura.UI.Graphics
 {
     public class Node : IEnumerable<Node>
     {
@@ -14,88 +14,46 @@ namespace Jura.UI.Layout
 
         internal readonly List<Node> children = [];
 
-        /// <summary>
-        /// This value may only be null if this node is a <see cref="NodeTree"/>
-        /// </summary>
         public Node? parent { get; internal set; }
 
         public Node root => parent == null ? this : parent.root;
 
         #region Layout Settings
 
-        private float x;
+        internal float x;
 
-        public float X
+        internal float y;
+
+        internal float width;
+
+        internal float height;
+
+        private Vector4 padding;
+
+        public Vector4 Padding
         {
-            get => x;
+            get => padding;
             set
             {
-                if (x == value)
+                if (padding == value)
                     return;
 
-                x = value;
+                padding = value;
                 Invalidate(this);
             }
         }
 
-        private float y;
+        private FlexDirection flexDirection;
 
-        public float Y
+        public FlexDirection FlexDirection
         {
-            get => y;
+            get => flexDirection;
             set
             {
-                if (y == value)
+                if (flexDirection == value)
                     return;
 
-                y = value;
-                Invalidate(this);
-            }
-        }
-
-        private float zvalue;
-
-        public float ZValue
-        {
-            get => zvalue;
-            set
-            {
-                if (zvalue == value)
-                    return;
-
-                zvalue = value;
-                Invalidate(this);
-            }
-        }
-
-        public Vector2 DrawPosition => new Vector2(x, y);
-
-        private float width;
-
-        public float DrawWidth
-        {
-            get => width;
-            set
-            {
-                if (width == value)
-                    return;
-
-                width = value;
-                Invalidate(this);
-            }
-        }
-
-        private float height;
-
-        public float DrawHeight
-        {
-            get => height;
-            set
-            {
-                if (height == value)
-                    return;
-
-                height = value;
+                flexDirection = value;
                 Invalidate(this);
             }
         }
@@ -134,7 +92,6 @@ namespace Jura.UI.Layout
             if (child == this)
                 throw new InvalidOperationException("A node may not be its own child.");
 
-            // Super ugly line of code, can't think of a better way to do this check
             for(Node? node = this; node != null; node = node.parent)
             {
                 if (node == child)

@@ -3,8 +3,8 @@ using System.IO;
 using OpenTK.Graphics.OpenGL4;
 using OpenTK.Windowing.Common;
 using OpenTK.Windowing.Desktop;
+using OpenTK.Windowing.GraphicsLibraryFramework;
 using Jura.UI.Graphics;
-using Jura.UI.Layout;
 using Jura.UI.Resources;
 using Jura.UI.Rendering;
 using Jura.UI.Mathematics;
@@ -38,6 +38,21 @@ namespace Jura.UI
             BuildNodeTree();
         }
 
+        protected override void OnUpdateFrame(FrameEventArgs args)
+        {
+            base.OnUpdateFrame(args);
+
+            if (KeyboardState.IsKeyPressed(Keys.Space))
+                InvalidateRecursive(root);
+        }
+
+        private void InvalidateRecursive(Node node)
+        {
+            Node.Invalidate(node);
+            foreach (Node child in node)
+                InvalidateRecursive(child);
+        }
+
         protected override void OnRenderFrame(FrameEventArgs args)
         {
             base.OnRenderFrame(args);
@@ -55,10 +70,11 @@ namespace Jura.UI
         private void RecalculateViewport(int x, int y)
         {
             GL.Viewport(0, 0, x, y);
-            root.X = 0f;
-            root.Y = 0f;
-            root.DrawWidth = x;
-            root.DrawHeight = y;
+            root.x = 0f;
+            root.y = 0f;
+            root.width = x;
+            root.height = y;
+            InvalidateRecursive(root);
         }
 
         private void CreateApplicationResources_Internal()

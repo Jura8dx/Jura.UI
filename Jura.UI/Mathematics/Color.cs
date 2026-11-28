@@ -37,11 +37,11 @@ public struct Color : IEquatable<Color>
 
     public static Color clear => new Color(0, 0, 0, 0);
 
-    public static Color red => new Color(1, 0, 0);
+    public static Color red => new Color(255, 0, 0);
 
-    public static Color green => new Color(0, 1, 0);
+    public static Color green => new Color(0, 255, 0);
 
-    public static Color blue => new Color(0, 0, 1);
+    public static Color blue => new Color(0, 0, 255);
 
     public static bool operator ==(Color l, Color r) => l.Equals(r);
 

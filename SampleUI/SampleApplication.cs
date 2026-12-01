@@ -13,26 +13,21 @@ namespace SampleUI
             root.Padding = (20f, 20f, 20f, 20f);
             root.FlexDirection = FlexDirection.Row;
 
-            Node leftPane = new Node()
+            root.children = new()
             {
-                Padding = (20f, 20f, 20f, 20f),
-                FlexDirection = FlexDirection.Column
+                new Node()
+                {
+                    Padding = (20f, 20f, 20f, 20f),
+                    FlexDirection = FlexDirection.Column,
+                    children = { new Node(), new Node() }
+                },
+                new Node()
+                {
+                    Padding = (20f, 20f, 20f, 20f),
+                    FlexDirection = FlexDirection.Column,
+                    children = { new Node(), new Node() }
+                }
             };
-
-            leftPane.Add(new Node());
-            leftPane.Add(new Node());
-
-            Node rightPane = new Node()
-            {
-                Padding = (20f, 20f, 20f, 20f),
-                FlexDirection = FlexDirection.Column
-            };
-
-            rightPane.Add(new Node());
-            rightPane.Add(new Node());
-
-            root.Add(leftPane);
-            root.Add(rightPane);
         }
     }
 }

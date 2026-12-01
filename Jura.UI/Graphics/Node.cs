@@ -2,17 +2,16 @@
 using System.Collections;
 using System.Collections.Generic;
 using Jura.UI.Mathematics;
-using OpenTK.Graphics.OpenGL;
 
 namespace Jura.UI.Graphics
 {
     public class Node : IEnumerable<Node>
     {
-        internal int vertexOffset { get; set; } = -1;
+        public int vertexOffset { get; set; } = -1;
 
-        internal bool dirty { get; private set; } = true;
+        public bool dirty { get; set; } = true;
 
-        internal readonly List<Node> children = [];
+        public List<Node> children = [];
 
         public Node? parent { get; internal set; }
 
@@ -20,43 +19,27 @@ namespace Jura.UI.Graphics
 
         #region Layout Settings
 
-        internal float x;
+        private float x;
+        public float X { get { return x; } set { if (value != x) x = value; } }
 
-        internal float y;
+        private float y;
+        public float Y { get { return y; } set { if (value != y) y = value; } }
 
-        internal float width;
+        private float width;
+        public float Width { get { return width; } set { if (value != width) width = value; } }
 
-        internal float height;
+        private float height;
+        public float Height { get { return height; } set { if (value != height) height = value; } }
 
         private Vector4 padding;
+        public Vector4 Padding { get { return padding; } set { if (padding != value) padding = value; } }
 
-        public Vector4 Padding
-        {
-            get => padding;
-            set
-            {
-                if (padding == value)
-                    return;
+        private Vector4 margin;
 
-                padding = value;
-                Invalidate(this);
-            }
-        }
+        public Vector4 Margin { get { return margin; } set { if (margin != value) margin = value; } }
 
         private FlexDirection flexDirection;
-
-        public FlexDirection FlexDirection
-        {
-            get => flexDirection;
-            set
-            {
-                if (flexDirection == value)
-                    return;
-
-                flexDirection = value;
-                Invalidate(this);
-            }
-        }
+        public FlexDirection FlexDirection { get { return flexDirection; } set { if (flexDirection != value) flexDirection = value; } }
 
         public Color backgroundColor = RandomBackgroundColor();
 
@@ -102,8 +85,8 @@ namespace Jura.UI.Graphics
             child.parent = this;
             children.Add(child);
 
-            Invalidate(this);
-            Invalidate(child);
+            Invalidate();
+            child.Invalidate();
         }
 
         public void Remove(Node child)
@@ -111,8 +94,8 @@ namespace Jura.UI.Graphics
             if (children.Remove(child))
             {
                 child.parent = null;
-                Invalidate(this);
-                Invalidate(child);
+                Invalidate();
+                child.Invalidate();
             }
         }
 
@@ -124,8 +107,8 @@ namespace Jura.UI.Graphics
             slice[3] = new Vertex(x, y + height, backgroundColor, 0f, 0f);
         }
 
-        internal static void Invalidate(Node node) => node.dirty = true;
+        internal void Invalidate() => dirty = true;
 
-        internal static void Validate(Node node) => node.dirty = false;
+        internal void Validate() => dirty = false;
     }
 }

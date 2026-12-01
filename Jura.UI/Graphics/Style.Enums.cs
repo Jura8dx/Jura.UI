@@ -6,25 +6,7 @@ using System.Threading.Tasks;
 
 namespace Jura.UI.Graphics;
 
-public enum Direction
-{
-    Horizontal, Vertical
-}
-
-public enum Anchor
-{
-    UpperLeft,
-    UpperCenter,
-    UpperRight,
-    MiddleLeft,
-    MiddleCenter,
-    MiddleRight,
-    LowerLeft,
-    LowerCenter,
-    LowerRight
-}
-
-public enum Alignment
+public enum AlignItems
 {
     Auto,
     FlexStart,
@@ -47,14 +29,7 @@ public enum FlexDirection
     RowReverse
 }
 
-public enum WrapMode
-{
-    None,
-    Wrap,
-    WrapReverse
-}
-
-public enum Justify
+public enum JustifyContent
 {
     FlexStart,
     Center,
@@ -64,58 +39,24 @@ public enum Justify
     SpaceEvenly
 }
 
-public enum Overflow
+public enum Anchor
 {
-    Visible,
-    Hidden
-}
-
-public enum Position
-{
-    Relative,
-    Absolute
-}
-
-public enum TextOverflow
-{
-    Clip,
-    Ellipsis
-}
-
-public enum FontStyle
-{
-    Normal,
-    Bold,
-    Italic,
-    BoldAndItalic
-}
-
-public enum OverflowClipBox
-{
-    PaddingBox,
-    ContentBox
-}
-
-public enum TextAnchor
-{
-    UpperLeft,
-    UpperCenter,
-    UpperRight,
+    TopLeft,
+    TopCenter,
+    TopRight,
     MiddleLeft,
     MiddleCenter,
     MiddleRight,
-    LowerLeft,
-    LowerCenter,
-    LowerRight
+    BottomLeft,
+    BottomCenter,
+    BottomRight
 }
 
-public enum CursorStyle
+[Flags]
+public enum Axes
 {
-    Default,
-    Pointer,
-    IBeam,
-    MoveHorizontal,
-    MoveVertical,
-    Eyedropper,
-    Grab
+    None = 0,
+    X = 1,
+    Y = 1 << 1,
+    Both = X | Y
 }

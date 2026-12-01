@@ -33,7 +33,7 @@ namespace Jura.UI
             GL.Disable(EnableCap.DepthTest);
             GL.ClearColor(0f, 0f, 0f, 1f);
 
-            Allocator.Initialize();
+            Renderer.Initialize();
             CreateApplicationResources_Internal();
             BuildNodeTree();
         }
@@ -48,7 +48,7 @@ namespace Jura.UI
 
         private void InvalidateRecursive(Node node)
         {
-            Node.Invalidate(node);
+            node.Invalidate();
             foreach (Node child in node)
                 InvalidateRecursive(child);
         }
@@ -57,7 +57,7 @@ namespace Jura.UI
         {
             base.OnRenderFrame(args);
             GL.Clear(ClearBufferMask.ColorBufferBit | ClearBufferMask.DepthBufferBit);
-            Renderer.RenderFrame(root, FramebufferSize.X, FramebufferSize.Y);
+            Renderer.RenderFrame(root);
             SwapBuffers();
         }
 
@@ -70,11 +70,12 @@ namespace Jura.UI
         private void RecalculateViewport(int x, int y)
         {
             GL.Viewport(0, 0, x, y);
-            root.x = 0f;
-            root.y = 0f;
-            root.width = x;
-            root.height = y;
+            root.X = 0f;
+            root.Y = 0f;
+            root.Width = x;
+            root.Height = y;
             InvalidateRecursive(root);
+            Renderer.UpdateViewport(x, y);
         }
 
         private void CreateApplicationResources_Internal()
